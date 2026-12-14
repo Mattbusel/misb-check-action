@@ -1,0 +1,30 @@
+# Marketplace listing for misb-check. The action itself lives in https://github.com/Mattbusel/misb (v0.4.1);
+# this file forwards every input and output to it unchanged.
+name: misb-check
+description: Fail the build when drone video KLV (MISB ST 0601, STANAG 4609) is missing or broken
+author: Matt Busel
+branding:
+  icon: video
+  color: red
+inputs:
+  paths:
+    description: Files or directories to check (.ts, .mpg, .m2ts, .klv), space separated
+    required: true
+    default: .
+  args:
+    description: Extra misb-check arguments, for example --strict
+    required: false
+    default: ''
+  version:
+    description: misb crate version to install
+    required: false
+    default: 0.4.0
+runs:
+  using: composite
+  steps:
+  - id: run
+    uses: Mattbusel/misb@v0.4.1
+    with:
+      paths: ${{ inputs.paths }}
+      args: ${{ inputs.args }}
+      version: ${{ inputs.version }}
