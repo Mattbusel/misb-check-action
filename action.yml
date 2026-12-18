@@ -1,15 +1,23 @@
-# Marketplace listing for misb-check. The action itself lives in https://github.com/Mattbusel/misb (v0.4.1);
-# this file forwards every input and output to it unchanged.
 name: misb-check
-description: Fail the build when drone video KLV (MISB ST 0601, STANAG 4609) is missing or broken
+description: 'Validate a transport stream or compare raw MISB ST 0601 KLV before and after an encoder change.'
 author: Matt Busel
 branding:
   icon: video
   color: red
 inputs:
+  mode:
+    description: 'Choose default for the original check or compare for MISB ST 0601 KLV regression'
+    required: false
+    default: 'default'
+  baseline:
+    description: 'Known good raw KLV file or --sample'
+    required: false
+  candidate:
+    description: 'Candidate raw KLV file or --sample'
+    required: false
   paths:
     description: Files or directories to check (.ts, .mpg, .m2ts, .klv), space separated
-    required: true
+    required: false
     default: .
   args:
     description: Extra misb-check arguments, for example --strict
@@ -19,12 +27,32 @@ inputs:
     description: misb crate version to install
     required: false
     default: 0.4.0
+outputs:
+  report:
+    description: 'Local CSV path from compare mode'
+    value: ${{ steps.extra.outputs.report }}
 runs:
   using: composite
   steps:
+  - name: Validate mode
+    shell: bash
+    env:
+      MODE: ${{ inputs.mode }}
+    run: |
+      if [[ "$MODE" != default && "$MODE" != compare ]]; then
+        echo 'Choose default or compare'
+        exit 2
+      fi
   - id: run
-    uses: Mattbusel/misb@v0.4.1
+    if: inputs.mode == 'default'
+    uses: Mattbusel/misb@64a42703f22e1b9e64d4c0a92f8adb346d493a0a
     with:
       paths: ${{ inputs.paths }}
       args: ${{ inputs.args }}
       version: ${{ inputs.version }}
+  - id: extra
+    if: inputs.mode == 'compare'
+    uses: Mattbusel/misb/actions/klv-regression@19ab4192228f9ad93d0b39fc6f51e3e7decacc23
+    with:
+      baseline: ${{ inputs.baseline }}
+      candidate: ${{ inputs.candidate }}
