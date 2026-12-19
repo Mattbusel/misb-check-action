@@ -8,7 +8,7 @@ Omit `mode` to keep the original behavior. Set `mode: compare` for the new workf
 
 Replace both sample flags with raw KLV file paths. The check fails if packet counts change, the baseline is invalid or findings increase for a code.
 
-Copy [this runnable workflow](https://github.com/Mattbusel/misb-check-action/blob/v1.1.0/examples/klv-regression.yml) into `.github/workflows/klv-regression.yml` on your default branch. Select **Run workflow** in Actions. This mode verifies the Linux x64 binary against a pinned SHA-256 and runs without an API key. Remove the upload step before using private data.
+Copy [this runnable workflow](https://github.com/Mattbusel/misb-check-action/blob/v1.1.1/examples/klv-regression.yml) into `.github/workflows/klv-regression.yml` on your default branch. Select **Run workflow** in Actions. This mode verifies the Linux x64 binary against a pinned SHA-256 and runs without an API key. Remove the upload step before using private data.
 
 ```yaml
 name: MISB ST 0601 KLV regression
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: Mattbusel/misb-check-action@v1.1.0
+      - uses: Mattbusel/misb-check-action@v1.1.1
         id: check
         with:
           mode: compare
@@ -44,7 +44,7 @@ jobs:
 ```yaml
 steps:
   - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-  - uses: Mattbusel/misb-check-action@v1.1.0
+  - uses: Mattbusel/misb-check-action@v1.1.1
     with:
       paths: recordings/
 ```
@@ -62,5 +62,7 @@ Full documentation: https://github.com/Mattbusel/misb
 ## Hosted service
 
 For KLV repair and reports, [compare UAS Pro plans from $149/month](https://uas.tensorust.com/?utm_source=github_marketplace&utm_medium=action&utm_campaign=klv-regression#pricing).
+
+[Start hosted KLV repair and conformance reports](https://uas.tensorust.com/api/checkout?plan=pro&channel=action-marketplace-misb).
 
 License: MIT.

@@ -52,7 +52,7 @@ runs:
       version: ${{ inputs.version }}
   - id: extra
     if: inputs.mode == 'compare'
-    uses: Mattbusel/misb/actions/klv-regression@02645372c96ec2cbdfbc0de4d512c43b8042d7e4
+    uses: Mattbusel/misb/actions/klv-regression@f97a6055bebff0f2fb5ad439db4ef96b40a8a8e0
     with:
       baseline: ${{ inputs.baseline }}
       candidate: ${{ inputs.candidate }}
