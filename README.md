@@ -59,10 +59,12 @@ steps:
 
 Full documentation: https://github.com/Mattbusel/misb
 
-## Hosted service
+## Investigate a failed check
 
-For KLV repair and reports, [compare UAS Pro plans from $149/month](https://uas.tensorust.com/?utm_source=github_marketplace&utm_medium=action&utm_campaign=klv-regression#pricing).
+Run `misb-check --format json after.klv > findings.json` locally on the affected file. [Open findings.json for free](https://uas.tensorust.com/repair-evidence) to group errors and warnings in your browser. Use the CLI JSON here, not the regression comparison artifact.
 
-[Start hosted KLV repair and conformance reports](https://uas.tensorust.com/api/checkout?plan=pro&channel=action-marketplace-misb).
+If you need to document a repair, [use a Pro or Fleet key](https://uas.tensorust.com/repair-evidence#repair) to upload an approved source file up to 2 MB. Download the repaired KLV and a JSON comparison with packet counts, remaining issues and file hashes. The Action does not submit recordings for repair.
+
+[Review UAS Pro at $149/month](https://uas.tensorust.com/api/checkout?plan=pro&channel=action-marketplace-misb&context=misb-repair).
 
 License: MIT.
